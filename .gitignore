@@ -85,4 +85,5 @@ CLAUDE.md
 
 # Custom directory folders
 /samples/
-*/node_modules
+node_modules/
+CustomTester*.js
