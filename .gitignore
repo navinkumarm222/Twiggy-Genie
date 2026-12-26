@@ -83,5 +83,6 @@ CLAUDE.md
 .claude
 
 
-# Sample example endpoints
+# Custom directory folders
 /samples/
+*/node_modules
