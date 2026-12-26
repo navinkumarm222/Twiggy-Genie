@@ -99,3 +99,80 @@ CREATE INDEX idx_dishes_price
 
 CREATE INDEX idx_dishes_allergens
     ON dishes USING GIN(allergens);
+
+
+
+
+
+
+-- ###########################################################################
+
+
+
+
+
+-- ===========================================
+-- 4. USERS
+-- ===========================================
+
+
+
+CREATE TABLE users (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+
+    email VARCHAR(255) NOT NULL,
+
+    password_hash TEXT NOT NULL,
+
+    name VARCHAR(50) NOT NULL,
+
+    address TEXT,
+
+    city VARCHAR(40) NOT NULL,
+
+    dietary VARCHAR(30) NOT NULL
+        CHECK (dietary IN ('veg', 'nonveg', 'jain', 'eggetarian')),
+
+    allergens TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[],
+
+    default_budget NUMERIC(10,2) NOT NULL DEFAULT 500
+        CHECK (default_budget >= 0),
+
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    deleted_at TIMESTAMPTZ
+);
+
+CREATE UNIQUE INDEX unique_active_email
+ON users (LOWER(email))
+WHERE deleted_at IS NULL;
+
+
+
+
+
+
+
+-- ===========================================
+-- 5. AUTH_TOKENS
+-- ===========================================
+
+
+CREATE TABLE auth_tokens (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+
+    user_id UUID NOT NULL
+        REFERENCES users(id)
+        ON DELETE CASCADE,
+
+    token_hash TEXT NOT NULL UNIQUE,
+
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    expires_at TIMESTAMPTZ NOT NULL,
+
+    CHECK (expires_at > created_at)
+);
+
+CREATE INDEX idx_auth_tokens_user_id
+ON auth_tokens(user_id);
