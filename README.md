@@ -16,3 +16,4 @@
 
 ## Key-Decisions and Assumptions
 * The newly created authToken remains valid for a period of 6 hours
+* A delivery vehicle travels at an average speed of 0.4 km/minute. *(24 km/hr)*

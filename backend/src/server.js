@@ -1,6 +1,7 @@
 import express from "express";
 import dotenv from "dotenv";
 import authRoutes, {evalRouter} from "./routes/auth.js";
+import restaurantRoutes from "./routes/restaurant.js";
 
 dotenv.config();
 
@@ -17,6 +18,8 @@ app.get("/health",(req,res)=>{
 
 app.use("/api/auth", authRoutes);
 app.use("/api/eval", evalRouter);
+
+app.use("/api/restaurants",restaurantRoutes);
 
 const PORT = process.env.PORT || 5000;
 
