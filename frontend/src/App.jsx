@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import "./App.css";
+import Auth from "./Auth";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 export default function App() {
-  const [token, setToken] = useState("");
+  const [token, setToken] = useState(
+    sessionStorage.getItem("token") || ""
+  );
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState([]);
   const [history, setHistory] = useState([]);
@@ -12,6 +15,11 @@ export default function App() {
   const [cart, setCart] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  function handleLogin(newToken) {
+    sessionStorage.setItem("token", newToken);
+    setToken(newToken);
+  }
 
   async function refreshCart() {
     if (!token) return;
@@ -75,6 +83,10 @@ export default function App() {
     }
   }
 
+  if (!token) {
+    return <Auth onLogin={handleLogin} />;
+  }
+
   return (
     <div className="app">
       <header>
@@ -82,6 +94,21 @@ export default function App() {
           <h1>🍲 Twiggy <span>Genie</span></h1>
           <p>Your AI-powered food ordering assistant</p>
         </div>
+
+
+
+        <button onClick={() => {
+          sessionStorage.removeItem("token");
+          setToken("");
+          setHistory([]);
+          setMessages([]);
+          setCart(null);
+        }}>
+          Logout
+        </button>
+
+
+
         <input
           className="token"
           type="password"

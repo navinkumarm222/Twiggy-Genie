@@ -259,3 +259,47 @@ button:disabled {
     height: 380px;
   }
 }
+
+
+
+
+
+.auth-page {
+  min-height: 85vh;
+  display: grid;
+  place-items: center;
+}
+
+.auth-card {
+  width: min(420px, 95%);
+  padding: 30px;
+  background: #1c2230;
+  border: 1px solid #343b4b;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.auth-card h1 { font-size: 34px; }
+.auth-card p { color: #9ca3af; }
+
+.auth-tabs {
+  display: flex;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.auth-tabs button { flex: 1; }
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-form select {
+  padding: 12px;
+  border-radius: 8px;
+  background: #111827;
+  color: white;
+  border: 1px solid #475569;
+}
