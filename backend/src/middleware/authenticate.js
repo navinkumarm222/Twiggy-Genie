@@ -22,7 +22,7 @@ export default async function authenticate(req, res, next) {
         const tokenHash = hashToken(token);
 
         const result = await pool.query(
-            `SELECT u.id, u.email, u.name, u.city,
+            `SELECT u.id, u.email, u.name, u.address, u.city,
                     u.dietary, u.allergens, u.default_budget
              FROM auth_tokens t
              JOIN users u ON u.id = t.user_id

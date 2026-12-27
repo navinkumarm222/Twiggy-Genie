@@ -3,6 +3,8 @@ import dotenv from "dotenv";
 import authRoutes, {evalRouter} from "./routes/auth.js";
 import restaurantRoutes from "./routes/restaurant.js";
 import cartRoutes from "./routes/cart.js";
+import orderRoutes from "./routes/orders.js";
+import { startOrderSimulator } from "./services/orderSimulator.js";
 
 dotenv.config();
 
@@ -22,8 +24,11 @@ app.use("/api/eval", evalRouter);
 
 app.use("/api/restaurants",restaurantRoutes);
 app.use("/api/cart", cartRoutes);
+app.use("/api/orders", orderRoutes);
 
 const PORT = process.env.PORT || 5000;
+
+startOrderSimulator();
 
 app.listen(PORT, ()=>{
        console.log(`Server running on port ${PORT}`);

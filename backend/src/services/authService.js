@@ -120,14 +120,15 @@ export async function createEvalUser(profile) {
 
         const result = await client.query(
             `INSERT INTO users
-             (email, password_hash, name, city, dietary,
+             (email, password_hash, name, address, city, dietary,
               allergens, default_budget)
-             VALUES ($1,$2,$3,$4,$5,$6,$7)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
              RETURNING id`,
             [
                 uniqueEmail,
                 passwordHash,
                 "Evaluation User",
+                `Evaluation address, ${profile.city}`,
                 profile.city,
                 profile.diet,
                 profile.allergens,
