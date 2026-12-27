@@ -5,6 +5,8 @@ import restaurantRoutes from "./routes/restaurant.js";
 import cartRoutes from "./routes/cart.js";
 import orderRoutes from "./routes/orders.js";
 import { startOrderSimulator } from "./services/orderSimulator.js";
+import mcpRouter from "./mcp/mcpRouter.js";
+import genieRouter from "./routes/genie.js";
 
 dotenv.config();
 
@@ -25,6 +27,9 @@ app.use("/api/eval", evalRouter);
 app.use("/api/restaurants",restaurantRoutes);
 app.use("/api/cart", cartRoutes);
 app.use("/api/orders", orderRoutes);
+
+app.use("/mcp", mcpRouter);
+app.use("/api/genie", genieRouter);
 
 const PORT = process.env.PORT || 5000;
 
