@@ -1,0 +1,261 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: #10131b;
+  color: #f4f4f5;
+  font-size: 14px;
+}
+
+.app {
+  max-width: 1350px;
+  margin: auto;
+  padding: 24px;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+header > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.1;
+  color: #fb923c;
+  letter-spacing: -1.5px;
+}
+
+h1 span {
+  color: white;
+}
+
+header p {
+  margin: 0;
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+.token {
+  max-width: 350px;
+  width: 35%;
+}
+
+/* Main layout */
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel {
+  background: #1c2230;
+  border: 1px solid #343b4b;
+  border-radius: 14px;
+  padding: 20px;
+  min-width: 0;
+}
+
+h2 {
+  font-size: 16px;
+  margin: 0 0 16px;
+}
+
+/* Chat */
+.messages {
+  height: 440px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 15px;
+  padding: 5px;
+}
+
+.welcome {
+  margin: auto;
+  text-align: center;
+  color: #a1a1aa;
+}
+
+.welcome h3 {
+  font-size: 19px;
+}
+
+.message {
+  max-width: 85%;
+  padding: 12px 15px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.message p {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+}
+
+.message strong {
+  font-size: 13px;
+}
+
+.user {
+  align-self: flex-end;
+  background: #713f12;
+}
+
+.assistant {
+  align-self: flex-start;
+  background: #303849;
+}
+
+/* Inputs and buttons */
+input {
+  min-width: 0;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #475569;
+  background: #111827;
+  color: white;
+  flex: 1;
+  font-size: 13px;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  background: #f97316;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 18px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background: #374151;
+  padding: 7px 12px;
+}
+
+/* Cart */
+.cart-item,
+.total {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #374151;
+  font-size: 13px;
+}
+
+.total {
+  border: 0;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+/* Tool trace */
+.tool {
+  padding: 12px 0;
+  border-bottom: 1px solid #374151;
+  min-width: 0;
+}
+
+.tool > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tool strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.tool span {
+  font-size: 11px;
+}
+
+.tool summary {
+  cursor: pointer;
+  color: #9ca3af;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.tool pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.success {
+  color: #4ade80;
+}
+
+.error {
+  color: #f87171;
+}
+
+.muted {
+  color: #9ca3af;
+}
+
+/* Responsive */
+@media (max-width: 750px) {
+  .app {
+    padding: 14px;
+  }
+
+  header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .token {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  .messages {
+    height: 380px;
+  }
+}
