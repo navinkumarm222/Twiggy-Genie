@@ -176,3 +176,77 @@ CREATE TABLE auth_tokens (
 
 CREATE INDEX idx_auth_tokens_user_id
 ON auth_tokens(user_id);
+
+
+
+
+
+
+
+
+-- #####################################################################
+-- COMMERCE-RELATED
+-- #####################################################################
+
+
+-- CARTS: one active cart per user, containing items from one restaurant
+CREATE TABLE carts (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+    restaurant_id VARCHAR(8) REFERENCES restaurants(id),
+    version INTEGER NOT NULL DEFAULT 0,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE cart_items (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    cart_id UUID NOT NULL REFERENCES carts(id) ON DELETE CASCADE,
+    dish_id VARCHAR(8) NOT NULL REFERENCES dishes(id),
+    quantity INTEGER NOT NULL CHECK (quantity BETWEEN 1 AND 25),
+    UNIQUE(cart_id, dish_id)
+);
+
+CREATE INDEX idx_cart_items_cart ON cart_items(cart_id);
+
+-- ORDERS: preserve snapshots so later menu changes don't alter order history
+CREATE TABLE orders (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL REFERENCES users(id),
+    restaurant_id VARCHAR(8) NOT NULL REFERENCES restaurants(id),
+    status VARCHAR(30) NOT NULL DEFAULT 'PLACED'
+        CHECK (status IN (
+            'PLACED', 'ACCEPTED', 'PREPARING',
+            'OUT_FOR_DELIVERY', 'DELIVERED', 'CANCELLED'
+        )),
+    total NUMERIC(10,2) NOT NULL CHECK (total >= 0),
+    delivery_address TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX idx_orders_user ON orders(user_id);
+CREATE INDEX idx_orders_status ON orders(status);
+
+CREATE TABLE order_items (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    order_id UUID NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+    dish_id VARCHAR(8) REFERENCES dishes(id),
+    dish_name VARCHAR(75) NOT NULL,
+    unit_price NUMERIC(10,2) NOT NULL CHECK (unit_price > 0),
+    quantity INTEGER NOT NULL CHECK (quantity BETWEEN 1 AND 25)
+);
+
+-- CHECKOUT CONFIRMATIONS: required before place_order can succeed
+CREATE TABLE order_confirmations (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    cart_id UUID NOT NULL REFERENCES carts(id) ON DELETE CASCADE,
+    cart_version INTEGER NOT NULL,
+    total NUMERIC(10,2) NOT NULL CHECK (total >= 0),
+    expires_at TIMESTAMPTZ NOT NULL,
+    used_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX idx_confirmations_user ON order_confirmations(user_id);
