@@ -2,6 +2,7 @@ import express from "express";
 import dotenv from "dotenv";
 import authRoutes, {evalRouter} from "./routes/auth.js";
 import restaurantRoutes from "./routes/restaurant.js";
+import cartRoutes from "./routes/cart.js";
 
 dotenv.config();
 
@@ -20,6 +21,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/eval", evalRouter);
 
 app.use("/api/restaurants",restaurantRoutes);
+app.use("/api/cart", cartRoutes);
 
 const PORT = process.env.PORT || 5000;
 

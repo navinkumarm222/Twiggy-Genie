@@ -17,3 +17,8 @@
 ## Key-Decisions and Assumptions
 * The newly created authToken remains valid for a period of 6 hours
 * A delivery vehicle travels at an average speed of 0.4 km/minute. *(24 km/hr)*
+
+- A cart can contain dishes from only one restaurant.
+- Dietary and allergen restrictions are checked against the database.
+- Adding an existing dish updates its quantity.
+- Quantity must be between 1 and 25.
